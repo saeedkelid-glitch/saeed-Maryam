@@ -32,3 +32,7 @@ V0.2 Chromium DOM smoke test passed: Home opens, date entry and day count, mood 
 
 ## Build and hosting
 The GitHub Actions workflow builds a debug Android WebView APK with bundled web assets and a separate GitHub Pages PWA. Enable Pages > Source > GitHub Actions in repository settings. The Android APK is a test build, not a production-signed release. Voice recording and file picking require on-device verification; arbitrary blob downloads in Android WebView are not implemented. Calls and push notifications remain unavailable. Do not use for sensitive communications until reviewed.
+
+
+## v0.4
+Private authenticated WebSocket signals trigger encrypted REST synchronization, with polling fallback. Both users must agree on one strong phrase before the first updated login, which initializes an encrypted verifier. Earlier messages encrypted with other phrases are not changed. Update both clients. Debug APK signatures can differ between builds.
