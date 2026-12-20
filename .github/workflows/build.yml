@@ -1,0 +1,66 @@
+name: Build Android and web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Prepare app assets
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p android/app/src/main/assets android/app/src/main/res/drawable
+          rsvg-convert -w 192 -h 192 icon.svg > icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg > icon-512.png
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png android/app/src/main/assets/
+          cp icon-192.png android/app/src/main/res/drawable/app_icon.png
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compile test APK
+        working-directory: android
+        run: gradle :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saeed-Maryam-v0.3-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare web app
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y librsvg2-bin
+          mkdir site
+          cp index.html manifest.webmanifest sw.js site/
+          rsvg-convert -w 192 -h 192 icon.svg > site/icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg > site/icon-512.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: web
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy iPhone web app
+        id: deployment
+        uses: actions/deploy-pages@v4
