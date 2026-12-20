@@ -40,3 +40,7 @@ Private authenticated WebSocket signals trigger encrypted REST synchronization, 
 
 ## v0.5
 Device-local remembered session uses IndexedDB and a non-extractable CryptoKey; no plaintext password or phrase is saved. Sign out removes the saved session. Web Push for installed iOS/Android web apps requires user permission in Settings. Android APK provides local alerts only while its WebView remains active in memory; reliable closed-app native delivery requires FCM setup. Web Push sends generic notifications, not message content or mood value. Photo saving via native MediaStore or browser share/download. Push service is deployed separately; real device testing required.
+
+
+## v0.6
+Encrypted memories, reactions, shared pins, profile photos, heartbeat/love effects, typing, blue read ticks, local chat backgrounds, one-time location sharing, decoded audio waveform, server scheduled text delivery (cron once per minute; no scheduled push yet), direct WebRTC voice/video calls (both apps open; STUN only, no TURN), optional local platform authentication lock (Android biometric/device credential; web WebAuthn platform credential where supported; not hardware-bound message key storage). All require real-device testing. Android closed-app push still requires FCM. No old messages deleted.

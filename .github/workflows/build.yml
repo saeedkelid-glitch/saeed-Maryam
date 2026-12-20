@@ -34,7 +34,7 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: saeed-Maryam-v0.5-APK
+          name: saeed-Maryam-v0.6-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
   web:
