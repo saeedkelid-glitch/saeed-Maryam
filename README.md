@@ -36,3 +36,7 @@ The GitHub Actions workflow builds a debug Android WebView APK with bundled web 
 
 ## v0.4
 Private authenticated WebSocket signals trigger encrypted REST synchronization, with polling fallback. Both users must agree on one strong phrase before the first updated login, which initializes an encrypted verifier. Earlier messages encrypted with other phrases are not changed. Update both clients. Debug APK signatures can differ between builds.
+
+
+## v0.5
+Device-local remembered session uses IndexedDB and a non-extractable CryptoKey; no plaintext password or phrase is saved. Sign out removes the saved session. Web Push for installed iOS/Android web apps requires user permission in Settings. Android APK provides local alerts only while its WebView remains active in memory; reliable closed-app native delivery requires FCM setup. Web Push sends generic notifications, not message content or mood value. Photo saving via native MediaStore or browser share/download. Push service is deployed separately; real device testing required.
